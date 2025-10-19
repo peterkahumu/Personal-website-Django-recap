@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About — Personal Website</title>
+    <style>
+        :root {
+            --bg: #f7fafc;
+            --card: #ffffff;
+            --muted: #6b7280;
+            --accent: #2563eb
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial
+        }
+
+        body {
+            background: var(--bg);
+            color: #111827;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem
+        }
+
+        .card {
+            max-width: 900px;
+            width: 100%;
+            background: var(--card);
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+            padding: 2rem
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            gap: 1rem
+        }
+
+        .avatar {
+            width: 96px;
+            height: 96px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent), #7c3aed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 28px
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.5rem
+        }
+
+        p.lead {
+            color: var(--muted);
+            margin: 0.25rem 0 1rem
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem
+        }
+
+        @media(min-width:760px) {
+            .grid {
+                grid-template-columns: 1fr 320px
+            }
+        }
+
+        .section {
+            line-height: 1.6
+        }
+
+        .meta {
+            background: #f3f4f6;
+            padding: 1rem;
+            border-radius: 8px
+        }
+
+        a.button {
+            display: inline-block;
+            padding: 0.5rem 0.75rem;
+            background: var(--accent);
+            color: #fff;
+            border-radius: 8px;
+            text-decoration: none
+        }
+    </style>
+</head>
+
+<body>
+    <main class="card" role="main">
+        <header>
+            <div class="avatar">PK</div>
+            <div>
+                <h1>About Me</h1>
+                <p class="lead">Hi, I'm {{ name }}, a {{age}} year old developer who enjoys building simple, accessible
+                    web experiences.
+                </p>
+
+                {% if isBirthday %}
+                <p class="lead">
+                    Today, he's celebrating his {{age}} birthday. 💙
+                </p>
+                {% endif %}
+            </div>
+        </header>
+
+        <div class="grid" style="margin-top:1.25rem">
+            <article class="section">
+                <h2 style="margin-top:0">Background</h2>
+                <p>I work on web applications using Django and other modern tools. I care about clean code, readable
+                    documentation, and reliable tests. Outside of programming I enjoy reading, photography, and hiking.
+                </p>
+
+                <h2>Work</h2>
+                <p>I build maintainable backend services and clear frontend interfaces. My approach is pragmatic: ship
+                    something useful, iterate quickly, and keep the user in mind.</p>
+
+                <h2>Contact</h2>
+                <p>If you'd like to reach out, add a contact method here (email, social links) or link to a contact
+                    page.</p>
+            </article>
+
+            <aside class="meta" aria-labelledby="profile">
+                <h3 id="profile">Skills</h3>
+                {% for skill in skills %}
+                <p style="margin:0.25rem 0">{{skill}}</p>
+                {% endfor %}
+                <h3 id="profile">Profile</h3>
+                <p style="margin:0.25rem 0">Location: Your city</p>
+                <p style="margin:0.25rem 0">Role: Backend / Full-stack developer</p>
+                <p style="margin:0.25rem 0">Interests: Django, APIs, UX</p>
+                <p style="margin-top:0.75rem"><a class="button" href="{% url 'home' %}">Back to home</a></p>
+            </aside>
+        </div>
+    </main>
+</body>
+
+</html>
