@@ -2,7 +2,7 @@ from django.shortcuts import render
 from django.http import HttpResponse
 from datetime import date
 
-from .utils import calculate_birthday, is_birthday
+from .utils import calculate_age, is_birthday
 
 # Create your views here.
 def homepage_view(request):
@@ -13,7 +13,7 @@ def about_page_view(request):
     birthday = date(2000, 1, 1) # change this to reflect your birthday.
     context = {
         "name" : "James",
-        "age" : calculate_birthday(birthday=birthday, today=today),
+        "age" : calculate_age(birthday=birthday, today=today),
         "isBirthday" : is_birthday(birthday=birthday, today=today),
         "skills": ["Web Development", "Software Development", "Mobile Development"]
         }

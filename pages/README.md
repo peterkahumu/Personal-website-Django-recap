@@ -51,40 +51,43 @@ Renders the about page with dynamic context data.
 
 Reusable helper functions for date calculations:
 
-### `calculate_birthday(today: date) -> int`
+### `calculate_age(birthday: date, today: date) -> int`
 
-Calculates the current age based on a hardcoded birthday.
+Calculates the current age based on a provided birthday date.
 
 **Parameters**:
+- `birthday` (date): The user's birthday as a date object
 - `today` (date): The current date
 
 **Returns**: 
 - `int`: Current age in years
 
 **Logic**:
-- Birthday is hardcoded as August 18, 2004
-- Accounts for whether the birthday has occurred this year
-- Uses tuple comparison for month/day check
+- Calculates age by subtracting birth year from current year
+- Accounts for whether the birthday has occurred this year using tuple comparison
+- Uses month/day tuple comparison to determine if birthday has passed
 
 **Example**:
 ```python
 from datetime import date
-from pages.utils import calculate_birthday
+from pages.utils import calculate_age
 
 today = date.today()
-age = calculate_birthday(today)
+birthday = date(2000, 1, 1)  # Change to your birthday: date(year, month, day)
+age = calculate_age(birthday, today)
 print(f"Current age: {age}")
 ```
 
-### `is_birthday(today: date) -> bool`
+### `is_birthday(birthday: date, today: date) -> bool`
 
 Checks if today is the person's birthday.
 
 **Parameters**:
+- `birthday` (date): The user's birthday as a date object
 - `today` (date): The current date
 
 **Returns**:
-- `bool`: True if today matches the birthday (August 18), False otherwise
+- `bool`: True if today's month and day match the birthday, False otherwise
 
 **Example**:
 ```python
@@ -92,7 +95,8 @@ from datetime import date
 from pages.utils import is_birthday
 
 today = date.today()
-if is_birthday(today):
+birthday = date(2000, 1, 1)  # Change to your birthday: date(year, month, day)
+if is_birthday(birthday, today):
     print("Happy Birthday!")
 ```
 
@@ -166,19 +170,19 @@ To use the context data in `about.html`, you can access variables like:
 
 ### Updating Personal Information
 
-**In `utils.py`**:
-Change the birthday date in `calculate_birthday()` and `is_birthday()`:
+**In `views.py`**:
+
+Change the birthday date in `about_page_view()`:
 ```python
-birthday = date(2004, 8, 18)  # Change year, month, day
+birthday = date(2000, 1, 1)  # Change to your birthday: date(year, month, day)
 ```
 
-**In `views.py`**:
 Update the context dictionary in `about_page_view()`:
 ```python
 context = {
     "name": "Your Name",  # Change name
-    "age": calculate_birthday(today),
-    "isBirthday": is_birthday(today),
+    "age": calculate_age(birthday=birthday, today=today),
+    "isBirthday": is_birthday(birthday=birthday, today=today),
     "skills": ["Skill 1", "Skill 2", "Skill 3"]  # Update skills
 }
 ```
@@ -213,39 +217,69 @@ urlpatterns = [
 
 ## Testing
 
-Unit tests can be added to `tests.py`. Example test structure:
+The app includes comprehensive unit tests in `tests.py` covering views and utility functions.
 
+### Test Classes
+
+#### `HomePageTests(SimpleTestCase)`
+Tests the homepage view.
+- `test_url_exists_at_correct_location`: Verifies homepage returns 200 status
+
+#### `AboutPageTests(SimpleTestCase)`
+Tests the about page view.
+- `test_url_exists_at_correct_location`: Verifies about page returns 200 status
+
+#### `UtilityTests(SimpleTestCase)`
+Comprehensive tests for utility functions with multiple scenarios.
+
+**Test Cases**:
+- `test_calculate_age_before_birthday`: Verifies age calculation when current date is before birthday in the year
+- `test_calculate_age_on_birthday`: Verifies age calculation on the exact birthday
+- `test_calculate_age_after_birthday`: Verifies age calculation after birthday has passed
+- `test_is_birthday_true`: Verifies birthday detection returns True on birthday
+- `test_is_birthday_false`: Verifies birthday detection returns False on non-birthday
+
+**Test Setup**:
 ```python
-from django.test import TestCase, Client
+from django.test import SimpleTestCase
 from datetime import date
-from .utils import calculate_birthday, is_birthday
+from .utils import calculate_age, is_birthday
 
-class UtilityTests(TestCase):
-    def test_calculate_birthday(self):
-        test_date = date(2025, 10, 19)
-        age = calculate_birthday(test_date)
-        self.assertEqual(age, 21)
-    
-    def test_is_birthday(self):
-        birthday_date = date(2025, 8, 18)
-        self.assertTrue(is_birthday(birthday_date))
-
-class ViewTests(TestCase):
+class UtilityTests(SimpleTestCase):
     def setUp(self):
-        self.client = Client()
-    
-    def test_homepage_view(self):
-        response = self.client.get('/')
-        self.assertEqual(response.status_code, 200)
-    
-    def test_about_view(self):
-        response = self.client.get('/about/')
-        self.assertEqual(response.status_code, 200)
+        self.test_birthday = date(2000, 10, 10)
+
+    def test_calculate_age_before_birthday(self):       
+        test_today = date(2025, 10, 9)
+        age = calculate_age(self.test_birthday, test_today)
+        self.assertEqual(age, 24)  # Birthday hasn't occurred yet this year
+        
+    def test_calculate_age_on_birthday(self):
+        test_today = date(2025, 10, 10)
+        age = calculate_age(self.test_birthday, test_today)
+        self.assertEqual(age, 25)  # It's the birthday!
 ```
 
-Run tests with:
+### Running Tests
+
+Run all tests for the pages app:
 ```bash
 python manage.py test pages
+```
+
+Run specific test class:
+```bash
+python manage.py test pages.tests.UtilityTests
+```
+
+Run a specific test method:
+```bash
+python manage.py test pages.tests.UtilityTests.test_calculate_age_on_birthday
+```
+
+Run tests with verbose output:
+```bash
+python manage.py test pages --verbosity=2
 ```
 
 ## Key Learning Concepts

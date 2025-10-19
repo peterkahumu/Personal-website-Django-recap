@@ -126,6 +126,36 @@ The site will be available at `http://127.0.0.1:8000/`
 - `/about/` - About page
 - `/admin/` - Django admin interface (requires superuser)
 
+## Testing
+
+The project includes a comprehensive test suite covering views and utility functions.
+
+**Run all tests:**
+
+```bash
+python manage.py test
+```
+
+**Run tests for the pages app only:**
+
+```bash
+python manage.py test pages
+```
+
+**Run tests with detailed output:**
+
+```bash
+python manage.py test pages --verbosity=2
+```
+
+**Test Coverage:**
+- Homepage view status code verification
+- About page view status code verification
+- Age calculation before, on, and after birthday
+- Birthday detection (true and false cases)
+
+See [pages/tests.py](pages/tests.py) for the complete test implementation.
+
 ## Key Learning Points
 
 This recap project demonstrates:
@@ -134,17 +164,20 @@ This recap project demonstrates:
 2. **URL Routing**: Mapping URLs to views using `urlpatterns`
 3. **Template Rendering**: Using Django's template engine to render HTML
 4. **Context Data**: Passing dynamic data from views to templates
-5. **Utility Functions**: Separating business logic into reusable functions
+5. **Utility Functions**: Separating business logic into reusable, parameterized functions
 6. **Environment Variables**: Securing sensitive configuration with `.env`
 7. **PostgreSQL Integration**: Connecting Django to a PostgreSQL database
-8. **Date Handling**: Working with Python's `datetime` module
+8. **Date Handling**: Working with Python's `datetime` module for age calculation and birthday detection
+9. **Test-Driven Development**: Writing comprehensive unit tests for views and utilities
+10. **Function Refactoring**: Improving code flexibility by accepting parameters instead of hardcoding values
 
 ## Development Notes
 
 - Templates use inline CSS for simplicity (no external CSS framework)
-- The about page dynamically calculates age based on the birthday provided by the user. Change this in [views.py](pages/views.py) under the `about_page_view` function.
+- The about page dynamically calculates age based on the birthday provided by the user. Change this in [views.py](pages/views.py) under the `about_page_view` function (default: January 1, 2000)
 - Birthday detection checks if today matches the birthday date
 - Environment variables are loaded using `python-dotenv`
+- Comprehensive test suite included with view and utility function tests
 
 ## Future Enhancements
 

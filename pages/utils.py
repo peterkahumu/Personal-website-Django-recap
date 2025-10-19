@@ -1,6 +1,6 @@
 from datetime import date
 
-def calculate_birthday(birthday : date, today : date) -> int:
+def calculate_age(birthday : date, today : date) -> int:
     age = today.year - birthday.year - ((today.month, today.day) < (birthday.month, birthday.day))
     return age
 
